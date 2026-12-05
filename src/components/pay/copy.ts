@@ -240,6 +240,9 @@ const ES = {
       `No pudimos procesar la tarjeta: ${reason}. Revisa los datos o intenta con otra tarjeta.`,
     cardRestricted:
       "Tu banco tiene esta tarjeta restringida para pagos en línea. Habilítala en la app de tu banco o intenta con otra tarjeta.",
+    risk: "Por seguridad, esta tarjeta no fue aprobada. No se hizo ningún cobro. Intenta con una tarjeta de otro banco.",
+    docType: "Elige un tipo de documento de la lista y revisa el número.",
+    invalidData: "Revisa tus datos: nombre, correo, celular y documento.",
   },
   contact: "¿Dudas? Escríbenos a",
 };
@@ -479,6 +482,9 @@ const EN: Copy = {
       `We could not process the card: ${reason}. Check the details or try another card.`,
     cardRestricted:
       "Your bank has restricted this card for online payments. Enable it in your bank's app or try another card.",
+    risk: "For security reasons this card was not approved. You were not charged. Try a card from another bank.",
+    docType: "Choose an ID type from the list and check the number.",
+    invalidData: "Check your details: name, email, phone and ID.",
   },
   contact: "Questions? Write to",
 };
@@ -512,4 +518,18 @@ export function formatDate(iso: string | null, locale: Locale, withTime = false)
     year: "numeric",
     ...(withTime ? { hour: "numeric", minute: "2-digit" } : {}),
   });
+}
+
+/**
+ * Traduce lo que responde el servidor o ePayco a un texto claro para quien paga,
+ * en su idioma. Lo que no se reconoce se muestra tal cual.
+ */
+export function friendlyError(message: string, t: Copy): string {
+  if (!message) return message;
+  if (/monto\s+m[ií]nimo/i.test(message)) return t.errors.minimum;
+  if (/control\s+de\s+riesgo|econtrol|edata|antifraude/i.test(message)) return t.errors.risk;
+  if (/restringid/i.test(message)) return t.errors.cardRestricted;
+  if (/tipo de documento/i.test(message)) return t.errors.docType;
+  if (/inv[aá]lid|obligatori/i.test(message)) return t.errors.invalidData;
+  return message;
 }

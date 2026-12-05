@@ -13,7 +13,8 @@ import type {
   PublicLink,
 } from "@/lib/pagos/types";
 import { BrandRow, BrandTile, CASH_BRANDS, brandsForMethod } from "./brands";
-import { formatMoney, type PayCopy } from "./copy";
+import { formatMoney, friendlyError, type PayCopy } from "./copy";
+import { COUNTRIES } from "@/lib/pagos/countries";
 import { DocumentCard } from "./document-card";
 import {
   cardBrand,
@@ -69,20 +70,6 @@ const DARK_BANK_LOGOS = new Set(["1802"]);
 const DOC_TYPES_CO = ["CC", "CE", "NIT", "PPT", "PPN"];
 const DOC_TYPES_INTL = ["PPN", "DNI", "CE"];
 
-const COUNTRIES: { code: string; dial: string; name: string }[] = [
-  { code: "CO", dial: "+57", name: "Colombia" },
-  { code: "US", dial: "+1", name: "Estados Unidos / United States" },
-  { code: "MX", dial: "+52", name: "México" },
-  { code: "ES", dial: "+34", name: "España" },
-  { code: "PE", dial: "+51", name: "Perú" },
-  { code: "EC", dial: "+593", name: "Ecuador" },
-  { code: "PA", dial: "+507", name: "Panamá" },
-  { code: "CL", dial: "+56", name: "Chile" },
-  { code: "AR", dial: "+54", name: "Argentina" },
-  { code: "VE", dial: "+58", name: "Venezuela" },
-  { code: "BR", dial: "+55", name: "Brasil" },
-  { code: "CR", dial: "+506", name: "Costa Rica" },
-];
 
 /** Dígito de verificación del NIT, con los pesos de la DIAN. */
 export function nitCheckDigit(nit: string): string {
@@ -116,8 +103,12 @@ function initialPayer(link: PublicLink): Payer {
     last_name: company ? "" : split.last,
     email: link.client_email,
     phone: link.client_phone,
-    phone_country: "+57",
-    doc_type: link.client_doc_type || (link.currency === "USD" ? "PPN" : "CC"),
+    // Un cliente que paga en dólares casi nunca tiene celular colombiano.
+    phone_country: link.currency === "USD" ? "+1" : "+57",
+    // Solo se precarga un tipo que la lista ofrece y ePayco acepta (un EIN, por ejemplo, no).
+    doc_type: (link.currency === "USD" ? DOC_TYPES_INTL : DOC_TYPES_CO).includes(link.client_doc_type)
+      ? link.client_doc_type
+      : link.currency === "USD" ? "PPN" : "CC",
     // El NIT se guarda sin el dígito de verificación; ese va aparte.
     doc_number: company
       ? link.client_doc_number.replace(/\D/g, "").slice(0, 9)
@@ -310,7 +301,7 @@ export function Checkout({
         );
         if (result.ok) onAttempt(result.data);
         else {
-          setError(result.message);
+          setError(friendlyError(result.message, t));
           setProcessing(false);
         }
       } catch (failure) {
@@ -351,7 +342,7 @@ export function Checkout({
       setBusy(false);
       setProcessing(false);
       if (result.ok) onAttempt(result.data);
-      else setError(result.message);
+      else setError(friendlyError(result.message, t));
       return;
     }
 
@@ -367,7 +358,7 @@ export function Checkout({
       if (result.ok) onAttempt(result.data);
       else {
         setProcessing(false);
-        setError(result.message);
+        setError(friendlyError(result.message, t));
       }
       return;
     }
@@ -380,7 +371,7 @@ export function Checkout({
         t.errors.generic,
       );
       setBusy(false);
-      if (!result.ok) setError(result.message);
+      if (!result.ok) setError(friendlyError(result.message, t));
       else if (result.data.status === "rechazado") onAttempt(result.data);
       else {
         setDaviAttempt(result.data);
@@ -406,7 +397,7 @@ export function Checkout({
     );
     setBusy(false);
     if (result.ok) onAttempt(result.data);
-    else setError(result.message);
+    else setError(friendlyError(result.message, t));
   }
 
   async function confirmOtp(event: React.FormEvent) {
@@ -424,7 +415,7 @@ export function Checkout({
     if (result.ok) onAttempt(result.data);
     else {
       setProcessing(false);
-      setError(result.message);
+      setError(friendlyError(result.message, t));
     }
   }
 

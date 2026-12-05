@@ -8,7 +8,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { checkAttempt, refreshLink } from "@/app/[locale]/pagar/[code]/actions";
 import type { Locale } from "@/lib/locale";
 import type { Attempt, Method, PublicLink } from "@/lib/pagos/types";
-import { PAY_COPY, attemptTone, formatDate, formatMoney } from "./copy";
+import { PAY_COPY, attemptTone, formatDate, formatMoney, friendlyError } from "./copy";
 import { cleanupThreeDs, runThreeDs } from "./epayco";
 import { Checkout, totalSteps } from "./checkout";
 import { BrandRow, BrandTile, brandsForMethod, usedBrands } from "./brands";
@@ -33,7 +33,7 @@ function initialView(link: PublicLink, t: (typeof PAY_COPY)[Locale]): View {
   // que nadie pague dos veces al volver a abrir el link.
   if (last.status === "pendiente" && last.method === "tarjeta" && !last.three_ds) return { kind: "attempt", attempt: last };
   if (last.status === "rechazado" || last.status === "abandonado") {
-    return { kind: "choose", error: friendly(last.message, t) || t.status.rejectedBody };
+    return { kind: "choose", error: friendlyError(last.message, t) || t.status.rejectedBody };
   }
   return { kind: "choose" };
 }
@@ -363,7 +363,7 @@ function ActionPanel({
     if (a.status === "en_revision") return <Outcome tone="wait" title={t.status.review} body={t.status.reviewBody} />;
     if (tone === "fail") {
       return (
-        <Outcome tone="fail" title={t.status.rejected} body={friendly(a.message, t) || t.status.rejectedBody}>
+        <Outcome tone="fail" title={t.status.rejected} body={friendlyError(a.message, t) || t.status.rejectedBody}>
           <PrimaryButton type="button" onClick={() => setView({ kind: "choose" })}>
             {t.status.retry}
           </PrimaryButton>
@@ -911,7 +911,3 @@ function Starfield() {
 }
 
 /** Los mensajes de ePayco que tienen arreglo, dichos para el cliente. */
-function friendly(message: string, t: (typeof PAY_COPY)[Locale]): string {
-  if (/monto\s+m[ií]nimo/i.test(message)) return t.errors.minimum;
-  return message;
-}

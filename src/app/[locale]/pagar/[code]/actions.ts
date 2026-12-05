@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 
 import * as api from "@/lib/pagos/api";
 import type { Attempt, Option, Payer, PublicLink, Result } from "@/lib/pagos/types";
+import { countryOfDial } from "@/lib/pagos/countries";
 
 /**
  * Acciones de la página de pago. Corren en el servidor de Vercel: el navegador
@@ -40,6 +41,8 @@ function payerBody(payer: Payer, ip: string) {
     phone: payer.phone,
     doc_type: payer.doc_type,
     doc_number: payer.doc_number,
+    // ePayco cruza el país del pagador con el de la tarjeta en su antifraude.
+    country: countryOfDial(payer.phone_country),
     ip,
   };
 }
