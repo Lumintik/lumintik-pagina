@@ -20,7 +20,16 @@ export type LeadMagnet = {
   calendly: string;
   /** What the lead email names as the service, so the lead is told apart from a quote. */
   service: string;
+  /** Texts of the closing block that change with the guide; the rest come from messages. */
+  copy?: Record<Locale, LeadMagnetCopy>;
 };
+
+export type LeadMagnetCopy = Partial<{
+  title: string;
+  idea: string;
+  ideaPlaceholder: string;
+  successBody: string;
+}>;
 
 export type PostCopy = {
   title: string;
@@ -72,6 +81,20 @@ export const POSTS: Post[] = [
       pdf: "/guias/lumintik-guia-como-editamos-videos-con-ia.pdf",
       calendly: "https://calendly.com/andrey-lumintik/30min",
       service: "Guía: cómo editamos videos con IA",
+      copy: {
+        ES: {
+          title: "¿Quieres este sistema de edición para tu empresa? Hablemos.",
+          idea: "Cuéntanos qué videos hacen hoy (opcional)",
+          ideaPlaceholder: "Por ejemplo: grabamos dos reels a la semana y editarlos nos toma un día",
+          successBody: "Descárgala aquí. Si quieres este sistema para tu empresa, agenda la llamada de 30 minutos.",
+        },
+        EN: {
+          title: "Want this editing system for your company? Let's talk.",
+          idea: "Tell us about the videos you make today (optional)",
+          ideaPlaceholder: "For example: we record two reels a week and editing them takes us a day",
+          successBody: "Download it here. If you'd like this system for your company, book the 30 minute call.",
+        },
+      },
     },
     copy: {
       ES: {

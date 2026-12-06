@@ -25,8 +25,10 @@ const inputClass =
  * through the contact Server Action, so the lead reaches the same inbox.
  */
 export function GuiaLeadForm({ slug, leadMagnet }: { slug: string; leadMagnet: LeadMagnet }) {
-  const t = useT();
+  const base = useT();
   const { locale } = useLocale();
+  // Each guide can bring its own closing texts; the shared ones fill the rest.
+  const t = { ...base, guideLead: { ...base.guideLead, ...leadMagnet.copy?.[locale] } };
   const [state, formAction, pending] = useActionState(sendContact, initialState);
   const thanksRef = useRef<HTMLHeadingElement>(null);
   const from = href(locale, paths.post(slug));
