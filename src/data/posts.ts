@@ -20,7 +20,16 @@ export type LeadMagnet = {
   calendly: string;
   /** What the lead email names as the service, so the lead is told apart from a quote. */
   service: string;
+  /** Texts of the closing block that change with the guide; the rest come from messages. */
+  copy?: Record<Locale, LeadMagnetCopy>;
 };
+
+export type LeadMagnetCopy = Partial<{
+  title: string;
+  idea: string;
+  ideaPlaceholder: string;
+  successBody: string;
+}>;
 
 export type PostCopy = {
   title: string;
@@ -54,6 +63,140 @@ const LUMINTIK = { name: "Lumintik", avatar: "/lumintik-icon.png" };
  * practical guides on how we work, with no clients, results or prices in them.
  */
 export const POSTS: Post[] = [
+  {
+    slug: "como-editamos-videos-con-ia",
+    date: "2026-12-06",
+    author: LUMINTIK,
+    cover: {
+      src: "/blog/como-editamos-videos-con-ia.png",
+      width: 2000,
+      height: 1250,
+      alt: {
+        ES: "Portada de la guía de Lumintik «Cómo editamos un video en minutos con IA»",
+        EN: "Cover of Lumintik's guide on how we edit a video in minutes with AI",
+      },
+    },
+    tags: ["Contenido", "Inteligencia artificial", "Automatización"],
+    leadMagnet: {
+      pdf: "/guias/lumintik-guia-como-editamos-videos-con-ia.pdf",
+      calendly: "https://calendly.com/andrey-lumintik/30min",
+      service: "Guía: cómo editamos videos con IA",
+      copy: {
+        ES: {
+          title: "¿Quieres este sistema de edición para tu empresa? Hablemos.",
+          idea: "Cuéntanos qué videos hacen hoy (opcional)",
+          ideaPlaceholder: "Por ejemplo: grabamos dos reels a la semana y editarlos nos toma un día",
+          successBody: "Descárgala aquí. Si quieres este sistema para tu empresa, agenda la llamada de 30 minutos.",
+        },
+        EN: {
+          title: "Want this editing system for your company? Let's talk.",
+          idea: "Tell us about the videos you make today (optional)",
+          ideaPlaceholder: "For example: we record two reels a week and editing them takes us a day",
+          successBody: "Download it here. If you'd like this system for your company, book the 30 minute call.",
+        },
+      },
+    },
+    copy: {
+      ES: {
+        title: "Cómo editamos un video en minutos con IA",
+        excerpt:
+          "Grabamos de corrido y un sistema hecho por nosotros corta los silencios y los errores, pone subtítulos y gráficas, deja el color y el sonido listos y revisa todo antes de publicar. Estos son los cinco pasos, para que los apliques en tu negocio.",
+        sections: [
+          {
+            heading: "La idea: la persona graba y aprueba, la máquina repite",
+            paragraphs: [
+              "Editar un video a mano es repetir lo mismo cada vez: buscar los errores, cortar los silencios, escribir los subtítulos, ajustar el color y el volumen. Todo eso sigue reglas, y lo que sigue reglas se puede automatizar.",
+              "Un ejemplo real de uno de nuestros videos: una toma en bruto de 4:24 quedó en un video final de 2:44, con 67 cortes que hizo el sistema solo. La persona grabó de corrido y aprobó el resultado.",
+            ],
+          },
+          {
+            heading: "Los 5 pasos",
+            paragraphs: ["Así funciona, de la grabación a la publicación:"],
+            items: [
+              {
+                title: "Graba de corrido con teleprompter.",
+                text: "El guion va en la pantalla del celular y se graba en una sola toma con plano fijo. Si te equivocas, repites la frase completa y sigues. Luz y sonido siempre iguales.",
+              },
+              {
+                title: "La IA transcribe y corta.",
+                text: "Transcribe palabra por palabra con su tiempo exacto y con eso quita silencios, arranques en falso y frases repetidas (se queda con el último intento completo), dejando un respiro corto entre frases.",
+              },
+              {
+                title: "Subtítulos y gráficas salen del texto.",
+                text: "Como ya sabe qué dijiste y cuándo, pone subtítulos cortos y convierte cifras en gráficas y marcas en logos, todo centrado y fuera de la zona que tapan los botones de la red.",
+              },
+              {
+                title: "Color y sonido con recetas fijas.",
+                text: "Un preset de color aprobado una vez y una cadena de audio que limpia la voz y la deja al volumen que piden las redes (−14 LUFS). Música solo con licencia.",
+              },
+              {
+                title: "Jueces automáticos antes de publicar.",
+                text: "Veintidós revisiones automáticas buscan cortes a mitad de palabra, textos fuera de la pantalla, cuadros negros, elementos descentrados y volumen fuera de rango. Si una falla, el video no sale.",
+              },
+            ],
+            closing: [
+              "La guía en PDF trae además un checklist para antes de grabar, al grabar, en la edición y antes de publicar.",
+            ],
+          },
+          {
+            heading: "¿Lo quieres para tu empresa?",
+            paragraphs: [
+              "Cada negocio tiene su marca, sus reglas y sus redes. En Lumintik construimos este sistema a la medida: tú grabas y apruebas, y el resto sale solo con tu estilo.",
+            ],
+          },
+        ],
+      },
+      EN: {
+        title: "How we edit a video in minutes with AI",
+        excerpt:
+          "We record in one take and a system we built cuts the silences and mistakes, adds captions and graphics, sets color and sound, and checks everything before it goes out. These are the five steps, so you can apply them to your business.",
+        sections: [
+          {
+            heading: "The idea: people record and approve, the machine repeats",
+            paragraphs: [
+              "Editing a video by hand means doing the same things every time: finding mistakes, cutting silences, writing captions, adjusting color and volume. All of that follows rules, and whatever follows rules can be automated.",
+              "A real example from one of our videos: a 4:24 raw take became a 2:44 final video, with 67 cuts made by the system on its own. The person recorded in one take and approved the result.",
+            ],
+          },
+          {
+            heading: "The 5 steps",
+            paragraphs: ["This is how it works, from recording to publishing:"],
+            items: [
+              {
+                title: "Record in one take with a teleprompter.",
+                text: "The script is on the phone screen and you record a single take with a fixed shot. If you slip, repeat the whole sentence and keep going. Same light and sound every time.",
+              },
+              {
+                title: "AI transcribes and cuts.",
+                text: "It transcribes word by word with exact timing and uses that to remove silences, false starts and repeated lines (keeping the last complete attempt), leaving a short breath between sentences.",
+              },
+              {
+                title: "Captions and graphics come from the text.",
+                text: "Since it knows what you said and when, it adds short captions and turns figures into charts and brands into logos, all centered and clear of the area covered by the app's buttons.",
+              },
+              {
+                title: "Color and sound from fixed recipes.",
+                text: "A color preset approved once and an audio chain that cleans the voice and sets it to the loudness social platforms expect (−14 LUFS). Licensed music only.",
+              },
+              {
+                title: "Automatic checks before publishing.",
+                text: "Twenty-two automatic checks look for cuts mid-word, text off screen, black frames, off-center elements and loudness out of range. If one fails, the video does not go out.",
+              },
+            ],
+            closing: [
+              "The PDF guide (in Spanish) also includes a checklist for before recording, while recording, during editing and before publishing.",
+            ],
+          },
+          {
+            heading: "Want it for your company?",
+            paragraphs: [
+              "Every business has its own brand, rules and channels. At Lumintik we build this system to fit yours: you record and approve, and the rest comes out in your style.",
+            ],
+          },
+        ],
+      },
+    },
+  },
   {
     slug: "como-empezar-tu-app",
     date: "2026-11-18",
