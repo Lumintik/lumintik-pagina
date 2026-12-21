@@ -46,13 +46,20 @@ export function ServicesSection() {
           })}
         </div>
 
-        <motion.ul layout className="mt-8 md:mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
+        <motion.ul layout className="mt-8 md:mt-10 -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto overflow-y-hidden px-5 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3 md:gap-5">
           <AnimatePresence initial={false}>
-            {visible.map((service) => {
+            {visible.map((service, index) => {
               const copy = t.services.items[service.key];
+              // The last card stretches over the columns its row leaves empty, so no row ends in a gap.
+              const n = visible.length;
+              const span =
+                index === n - 1
+                  ? `${n % 2 === 1 ? "sm:col-span-2" : "sm:col-span-1"} ${n % 3 === 1 ? "lg:col-span-3" : n % 3 === 2 ? "lg:col-span-2" : "lg:col-span-1"}`
+                  : "";
               return (
                 <motion.li
                   key={service.key}
+                  className={`w-[84%] shrink-0 snap-center sm:w-auto ${span}`}
                   layout
                   initial={{ opacity: 0, scale: 0.96 }}
                   animate={{ opacity: 1, scale: 1 }}

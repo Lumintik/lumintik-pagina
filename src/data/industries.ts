@@ -70,6 +70,16 @@ export const INDUSTRIES: Industry[] = [
     path: paths.project("fridoom"),
     stack: ["Next.js", "Agentes de IA", "PostgreSQL"],
   },
+  {
+    id: "lending",
+    image: "/projects/piebald/deal.webp",
+    stack: ["PostgreSQL", "n8n", "Playwright", "Agentes de IA", "CRM", "Resend"],
+  },
+  {
+    id: "creators",
+    image: "/projects/hookdata/app.webp",
+    stack: ["App móvil", "Gmail API", "TikTok Shop API", "Agentes de IA"],
+  },
 ];
 
 export function findIndustry(id: string): Industry | undefined {

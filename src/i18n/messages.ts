@@ -53,7 +53,7 @@ export type Messages = {
   pages: {
     services: { title: string; titleAccent: string; intro: string };
     projects: { title: string; titleAccent: string; intro: string };
-    team: { title: string; titleAccent: string; intro: string; roles: Record<"ceo" | "coo", string>; bios: Record<"ceo" | "coo", string> };
+    team: { title: string; titleAccent: string; intro: string; roles: Record<"ceo" | "coo", string>; bios: Record<"ceo" | "coo", string>; crew: { title: string; note: string; items: { value: string; label: string }[] } };
     blog: { title: string; titleAccent: string; intro: string; read: string; back: string; more: string; empty: string; readingTime: string; updated: string; topics: string; relatedCase: string; toc: string; share: string; copyLink: string; copied: string; suggestions: string };
     contact: { title: string; titleAccent: string; intro: string };
     industries: { title: string; titleAccent: string; intro: string };
@@ -332,7 +332,16 @@ const en: Messages = {
     team: {
       title: "The people",
       titleAccent: "behind it.",
-      intro: "A small team that designs and builds in the same room.",
+      intro: "A team that designs and builds together, in Colombia and the United States.",
+      crew: {
+        title: "The team behind every delivery",
+        note: "Across Colombia and the United States.",
+        items: [
+          { value: "+10", label: "Software engineers" },
+          { value: "+5", label: "Cybersecurity engineers" },
+          { value: "+5", label: "Software architects" },
+        ],
+      },
       roles: { ceo: "Chief Executive Officer", coo: "Chief Operating Officer" },
       bios: {
         ceo: "Founder of Lumintik. He sets the strategy and the technical direction of every project and still writes code every week: infrastructure, applied AI and product. In 2024 the team won the Orion camp and travelled to Cape Canaveral to program a module of a space station component.",
@@ -613,6 +622,32 @@ const en: Messages = {
           { title: "The audience arrives in waves", desc: "One post can bring thousands of users in an hour; the platform holds or it fails in public." },
         ],
       },
+      lending: {
+        category: "Real estate lending",
+        title: "A lending machine that finds the deal first.",
+        body: [
+          "Piebald Capital connects owners of commercial property in Florida with private and institutional lenders.",
+          "We built the system that finds borrowers with a real need for capital, qualifies each deal, drafts the outreach with AI and follows every loan from first contact to closing.",
+        ],
+        demands: [
+          { title: "The signal comes before the call", desc: "A loan about to mature or a new permit says who needs capital; the system has to read it before anyone else does." },
+          { title: "Every deal is a case file", desc: "Amounts, ratios, documents and lenders live in one place, with the next step always in sight." },
+          { title: "AI drafts, a person decides", desc: "The agent writes and summarizes; whoever closes the loan reviews and approves." },
+        ],
+      },
+      creators: {
+        category: "Creator economy",
+        title: "One workspace for the creator who sells.",
+        body: [
+          "HookData is a workspace for TikTok Shop creators: what to shoot, edit, approve and publish, in one place.",
+          "Its Colabs Hub reads the brand emails that reach the creator's own Gmail, filters out the noise and leaves a reply ready to approve.",
+        ],
+        demands: [
+          { title: "The inbox is the business", desc: "A collaboration lost among promotions is money that never arrives." },
+          { title: "Permission is earned", desc: "Reading someone's mail demands clear scopes, encrypted storage and a disconnect that deletes everything." },
+          { title: "Nothing is sent without a yes", desc: "The AI drafts in the brand's language; the creator approves, and can still undo." },
+        ],
+      },
     },
   },
   projects: {
@@ -667,8 +702,8 @@ const en: Messages = {
     stats: [
       { value: 100, suffix: "%", label: "Work completed in house" },
       { value: 2, suffix: "+", label: "Years crafting digital products" },
-      { value: 11, suffix: "", label: "Clients in Colombia, the United States and Mexico" },
-      { value: 6, suffix: "", label: "Industries shipped: aerospace, retail, telecom, sports and two more" },
+      { value: 20, suffix: "", label: "Clients in Colombia, the United States and Mexico" },
+      { value: 10, suffix: "", label: "Industries shipped: aerospace, retail, telecom, sports and six more" },
     ],
   },
   footer: {
@@ -796,7 +831,16 @@ const es: Messages = {
     team: {
       title: "Las personas",
       titleAccent: "detrás.",
-      intro: "Un equipo pequeño que diseña y construye en la misma sala.",
+      intro: "Un equipo que diseña y construye en conjunto, en Colombia y Estados Unidos.",
+      crew: {
+        title: "El equipo detrás de cada entrega",
+        note: "En toda Colombia y Estados Unidos.",
+        items: [
+          { value: "+10", label: "Ingenieros de software" },
+          { value: "+5", label: "Ingenieros de ciberseguridad" },
+          { value: "+5", label: "Arquitectos de software" },
+        ],
+      },
       roles: { ceo: "Director ejecutivo", coo: "Director de operaciones" },
       bios: {
         ceo: "Fundador de Lumintik. Define la estrategia y la dirección técnica de cada proyecto y sigue escribiendo código cada semana: infraestructura, IA aplicada y producto. En 2024 el equipo ganó el campamento Orion y viajó a Cabo Cañaveral a programar un módulo de un componente de la estación espacial.",
@@ -1077,6 +1121,32 @@ const es: Messages = {
           { title: "La audiencia llega en oleadas", desc: "Una publicación puede traer miles de usuarios en una hora; la plataforma lo aguanta o se cae en público." },
         ],
       },
+      lending: {
+        category: "Crédito inmobiliario",
+        title: "Una máquina de préstamos que llega primero al negocio.",
+        body: [
+          "Piebald Capital conecta a dueños de propiedades comerciales en Florida con prestamistas privados e institucionales.",
+          "Construimos el sistema que encuentra a quienes de verdad necesitan capital, califica cada negocio, redacta el contacto con IA y sigue cada préstamo desde el primer mensaje hasta el cierre.",
+        ],
+        demands: [
+          { title: "La señal llega antes que la llamada", desc: "Una hipoteca por vencer o un permiso nuevo dicen quién necesita capital; el sistema tiene que leerlo antes que los demás." },
+          { title: "Cada negocio es un expediente", desc: "Montos, indicadores, documentos y prestamistas viven en un solo lugar, con el siguiente paso siempre a la vista." },
+          { title: "La IA redacta, una persona decide", desc: "El agente escribe y resume; quien cierra el préstamo revisa y aprueba." },
+        ],
+      },
+      creators: {
+        category: "Economía de creadores",
+        title: "Un solo espacio de trabajo para la creadora que vende.",
+        body: [
+          "HookData es un espacio de trabajo para creadoras de TikTok Shop: qué grabar, editar, aprobar y publicar, en un solo lugar.",
+          "Su Colabs Hub lee los correos de marcas que llegan al Gmail de la creadora, filtra el ruido y deja una respuesta lista para aprobar.",
+        ],
+        demands: [
+          { title: "El buzón es el negocio", desc: "Una colaboración perdida entre promociones es dinero que no llega." },
+          { title: "El permiso se gana", desc: "Leer el correo de alguien exige permisos claros, datos cifrados y una desconexión que lo borra todo." },
+          { title: "Nada sale sin un sí", desc: "La IA redacta en el idioma de la marca; la creadora aprueba, y todavía puede deshacer." },
+        ],
+      },
     },
   },
   projects: {
@@ -1131,8 +1201,8 @@ const es: Messages = {
     stats: [
       { value: 100, suffix: "%", label: "Trabajo hecho con equipo propio" },
       { value: 2, suffix: "+", label: "Años creando productos digitales" },
-      { value: 11, suffix: "", label: "Clientes en Colombia, Estados Unidos y México" },
-      { value: 6, suffix: "", label: "Industrias atendidas: aeroespacial, retail, telco, deporte y dos más" },
+      { value: 20, suffix: "", label: "Clientes en Colombia, Estados Unidos y México" },
+      { value: 10, suffix: "", label: "Industrias atendidas: aeroespacial, retail, telco, deporte y seis más" },
     ],
   },
   footer: {

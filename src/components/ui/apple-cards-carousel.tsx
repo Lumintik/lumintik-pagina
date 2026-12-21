@@ -84,18 +84,18 @@ export function Carousel({ items, initialScroll = 0, labels }: CarouselProps) {
     <CarouselContext.Provider value={{ onCardClose: handleCardClose, currentIndex }}>
       <div className="relative w-full">
         <div
-          className="flex w-full overflow-x-scroll overscroll-x-auto scroll-smooth pt-8 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:pt-12 md:pb-6"
+          className="flex w-full overflow-x-scroll overflow-y-hidden overscroll-x-auto scroll-smooth pt-8 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:pt-12 md:pb-6"
           ref={carouselRef}
           onScroll={checkScrollability}
         >
-          <div className="flex flex-row justify-start gap-4 px-5 md:px-12">
+          <div className="flex w-max flex-row justify-start gap-4 px-5 md:px-12">
             {items.map((item, index) => (
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.08 * index, ease: "easeOut" } }}
                 viewport={{ once: true, margin: "0px 0px -10% 0px" }}
                 key={"card" + index}
-                className="rounded-3xl last:pr-[5%] md:last:pr-[33%]"
+                className="shrink-0 rounded-3xl"
               >
                 {item}
               </motion.div>
