@@ -642,6 +642,8 @@ export type MoreProject = {
   image: { src: string; width: number; height: number };
   href?: string;
   desc: Record<Locale, string>;
+  /** A phone capture; the project list shows it on small screens instead of the desktop one. */
+  mobileImage?: string;
   /** Recording of the live site, shown at the top of the project page. */
   video?: string;
   /** Screenshots for the project page. */
@@ -776,7 +778,8 @@ export const MORE_PROJECTS: MoreProject[] = [
   {
     key: "accesify",
     name: "Accesify",
-    image: { src: "/projects/accesify/home.webp", width: 2560, height: 1600 },
+    image: { src: "/projects/accesify/home.webp", width: 2880, height: 1500 },
+    mobileImage: "/projects/accesify/mobile.webp",
     href: "https://www.accesify.com/",
     desc: {
       ES: "Tienda en línea de accesorios para celulares: fundas para iPhone y Samsung, protectores de pantalla y más.",
@@ -786,14 +789,14 @@ export const MORE_PROJECTS: MoreProject[] = [
     gallery: [
       {
         src: "/projects/accesify/home.webp",
-        width: 2000,
-        height: 1250,
+        width: 2880,
+        height: 1500,
         alt: { ES: "Tienda en línea de Accesify", EN: "Accesify online store" },
       },
       {
         src: "/projects/accesify/mobile.webp",
-        width: 604,
-        height: 1308,
+        width: 804,
+        height: 1240,
         alt: { ES: "La tienda de Accesify en un iPhone", EN: "The Accesify store on an iPhone" },
       },
     ],
@@ -820,6 +823,50 @@ export const MORE_PROJECTS: MoreProject[] = [
         width: 780,
         height: 1688,
         alt: { ES: "Relatos por Venezuela en celular", EN: "Relatos por Venezuela on a phone" },
+      },
+    ],
+  },
+  {
+    key: "piebald-capital",
+    name: "Piebald Capital",
+    image: { src: "/projects/piebald/home.webp", width: 2880, height: 1800 },
+    mobileImage: "/projects/piebald/mobile.webp",
+    href: "https://www.piebaldcapital.com/",
+    desc: {
+      ES: "Sitio de una firma de capital para activos alternativos en México, Estados Unidos y España, y el sistema que encuentra y sigue cada negocio de crédito.",
+      EN: "Website for a capital firm in alternative assets across Mexico, the United States and Spain, and the system that finds and tracks every lending deal.",
+    },
+    gallery: [
+      {
+        src: "/projects/piebald/home.webp",
+        width: 2880,
+        height: 1800,
+        alt: { ES: "Página de inicio de Piebald Capital", EN: "Piebald Capital home page" },
+      },
+      {
+        src: "/projects/piebald/mobile.webp",
+        width: 804,
+        height: 1740,
+        alt: { ES: "Piebald Capital en celular", EN: "Piebald Capital on a phone" },
+      },
+    ],
+  },
+  {
+    key: "hookdata",
+    name: "HookData",
+    image: { src: "/projects/hookdata/web.webp", width: 1920, height: 1018 },
+    mobileImage: "/projects/hookdata/app.webp",
+    href: "https://app.hookdata.io/",
+    desc: {
+      ES: "App móvil y web para creadoras de TikTok Shop: los correos de marcas llegan filtrados y con la respuesta lista para aprobar.",
+      EN: "Mobile and web app for TikTok Shop creators: brand emails arrive filtered, with a reply ready to approve.",
+    },
+    gallery: [
+      {
+        src: "/projects/hookdata/app.webp",
+        width: 1080,
+        height: 2348,
+        alt: { ES: "El buzón de HookData en la app móvil", EN: "The HookData inbox in the mobile app" },
       },
     ],
   },

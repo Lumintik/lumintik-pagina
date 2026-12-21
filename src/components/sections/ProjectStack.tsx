@@ -11,9 +11,14 @@ type Card = {
   name: string;
   line: string;
   image: { src: string; alt: string } | null;
+  /** A phone capture for small screens, when the project has one. */
+  mobileImage?: string;
   href: string;
   cta: string;
 };
+
+/** Phone captures for the case studies; the other projects carry theirs in the data. */
+const CASE_MOBILE: Record<string, string> = { imagiq: "/projects/samsung/home-mobile.webp" };
 
 /**
  * Every project, case studies first, as cards that stack while you scroll:
@@ -35,6 +40,7 @@ export function ProjectStack() {
         // The result when the case has one, otherwise what was built.
         line: copy.headline ?? copy.why ?? copy.solution ?? copy.about,
         image: cover ? { src: cover.src, alt: cover.alt[locale] } : null,
+        mobileImage: CASE_MOBILE[study.slug],
         href: href(locale, paths.caseStudy(study.slug)),
         cta: t.cases.open,
       };
@@ -44,6 +50,7 @@ export function ProjectStack() {
       name: p.name,
       line: p.desc[locale],
       image: { src: p.image.src, alt: p.name },
+      mobileImage: p.mobileImage,
       href: href(locale, paths.project(p.key)),
       cta: t.moreProjects.open,
     })),
@@ -63,16 +70,29 @@ export function ProjectStack() {
             className="group relative block h-[48vh] min-h-[300px] md:h-[60vh] w-full overflow-hidden rounded-md border border-slate-900/15 bg-slate-900 shadow-[0_20px_60px_-30px_rgba(15,23,42,0.45)]"
           >
             {card.image ? (
-              <Image
-                src={card.image.src}
-                alt=""
-                fill
-                sizes="(min-width: 1536px) 1536px, 100vw"
-                quality={82}
-                // A desktop capture cropped to a phone width shows a slice of
-                // text; on small screens it is shown whole instead.
-                className="object-contain object-top md:object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-              />
+              <>
+                {card.mobileImage ? (
+                  <Image
+                    src={card.mobileImage}
+                    alt=""
+                    fill
+                    sizes="100vw"
+                    quality={82}
+                    className="object-cover object-top md:hidden"
+                  />
+                ) : null}
+                <Image
+                  src={card.image.src}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1536px) 1536px, 100vw"
+                  quality={82}
+                  // A desktop capture cropped to a phone width shows a slice of
+                  // text; on small screens it is shown whole, or gives way to
+                  // the phone capture when there is one.
+                  className={`object-contain object-top md:object-cover transition-transform duration-700 group-hover:scale-[1.03] ${card.mobileImage ? "hidden md:block" : ""}`}
+                />
+              </>
             ) : (
               <span className="absolute inset-0 flex items-center justify-center px-6 text-center text-sm text-white">
                 {t.cases.pendingImages}
